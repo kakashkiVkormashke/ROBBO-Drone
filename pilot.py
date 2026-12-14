@@ -109,7 +109,7 @@ def control(scf):
             pressed = held - previous
             previous = held
 
-            if closing or "escape" in pressed:
+            if closing or "escape" in held:
                 break
 
             if not flying:
