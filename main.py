@@ -34,8 +34,14 @@ def main():
 
         print("Поставьте заряженный коптер на ровный матовый пол.")
         print("Освободите пространство. Ctrl+C — запрос посадки.")
-        if input("Введите YES для взлёта: ").strip() != "YES":
-            return
+        while True:
+            answer = input("Введите YES для взлёта или NO для отмены: ").strip().upper()
+            if answer == "YES":
+                break
+            if answer == "NO":
+                print("Взлёт отменён.")
+                return
+            print("Введите YES или NO английскими буквами.")
 
         # Новые версии прошивки требуют разрешения на запуск моторов.
         supervisor = getattr(cf, "supervisor", None)
