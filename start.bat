@@ -6,12 +6,18 @@ if not exist ".venv\Scripts\python.exe" (
     pause
     exit /b 1
 )
+:menu
 echo 1 - Check connection (no flight)
 echo 2 - Test flight (requires compatible Flow deck)
-choice /c 12 /n /m "Select: "
-if errorlevel 2 (
-    ".venv\Scripts\python.exe" -X utf8 main.py
-) else (
-    ".venv\Scripts\python.exe" -X utf8 connect.py
-)
+set "mode="
+set /p "mode=Select 1 or 2 and press Enter: "
+if "%mode%"=="1" goto check
+if "%mode%"=="2" goto flight
+goto menu
+:check
+".venv\Scripts\python.exe" -X utf8 connect.py
+goto done
+:flight
+".venv\Scripts\python.exe" -X utf8 main.py
+:done
 pause
